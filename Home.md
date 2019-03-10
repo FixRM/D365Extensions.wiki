@@ -1,4 +1,4 @@
-# Extensions
+# D365 Extensions
 ## [Entity Extensions](Entity-Extensions)
 ## [IOrganizationService Extensions](IOrganizationService-Extensions)
 ## [IPluginExecutionContext Extensions](IPluginExecutionContext-Extensions)
