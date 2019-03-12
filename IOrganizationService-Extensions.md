@@ -20,7 +20,7 @@ public void Delete(Entity entity);
 ```
 
 ### Delete by Alternative key
-Delete method override. Deletes using Alternative keys instead of Id. This one use **Execute** under the under the hood
+Delete method override. Deletes using Alternative keys instead of Id. This one use **Execute** under the hood
 ```C#
 public void Delete(string logicalName, KeyAttributeCollection keyAttributeCollection);
 public void Delete(string logicalName, string keyName, object keyValue);
@@ -42,7 +42,7 @@ public T Retrieve<T>(EntityReference reference, params String[] columns) where T
 ```
 
 ### Retrieve by Alternative key
-Retrieve method override. Take EntityReference instead of Id.
+Retrieve method override. Take EntityReference instead of Id. This one use **Execute** under the hood
 ```C#
 public Entity Retrieve(string logicalName, KeyAttributeCollection keyAttributeCollection, ColumnSet columnSet);
 public Entity Retrieve(string logicalName, string keyName, object keyValue, ColumnSet columnSet);
@@ -50,7 +50,7 @@ public Entity Retrieve(string logicalName, string keyName, object keyValue, para
 ```
 
 ### Retrieve\<T\> by Alternative key
-Generic version of by Alternative key
+Generic version of by Alternative key. This one use **Execute** under the hood
 ```C#
 public T Retrieve<T>(string logicalName, string keyName, string keyValue, ColumnSet columnSet) where T : Entity;
 public T Retrieve<T>(string logicalName, string keyName, string keyValue, params String[] columns) where T : Entity
