@@ -33,13 +33,13 @@ public EntityReference GetBusinessUnit();
 ### GetInputParameter\<T\>
 Gets input paramer as the specified type.
 ```C#
-public T GetInputParameter<T>(String name) where T : class;
+public T GetInputParameter<T>(String name) where;
 ```
 
 ### GetOutputParameter\<T\>
 Gets output paramer as the specified type.
 ```C#
-public T GetOutputParameter<T>(String name) where T : class;
+public T GetOutputParameter<T>(String name);
 ```
 
 ### GetPreImage
@@ -93,7 +93,7 @@ public T GetPostTarget<T>(String name) where T : Entity;
 ### GetSharedVariable\<T\>
 Gets shared Variable.
 ```C#
-public T GetSharedVariable<T>(String name) where T : class;
+public T GetSharedVariable<T>(String name);
 ```
 
 ### GetRelatedEntitiesByTarget
