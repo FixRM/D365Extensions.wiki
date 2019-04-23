@@ -6,9 +6,13 @@ Associate & Disassociate methods override. Take EntityReference (instead of sepa
 ```C#
 public void Associate(EntityReference primaryEntity, Relationship relationship, EntityReferenceCollection relatedEntities);
 public void Associate(EntityReference primaryEntity, Relationship relationship, IList<EntityReference> relatedEntities);
+public void Associate(EntityReference primaryEntity, String relationshipName, EntityReferenceCollection relatedEntities);
+public void Associate(EntityReference primaryEntity, String relationshipName, IList<EntityReference> relatedEntities);
 
 public void Disassociate(EntityReference primaryEntity, Relationship relationship, EntityReferenceCollection relatedEntities);
-public void Disassociate(EntityReference primaryEntity, Relationship relationship, IList<EntityReference> relatedEntities)
+public void Disassociate(EntityReference primaryEntity, Relationship relationship, IList<EntityReference> relatedEntities);
+public void Disassociate(EntityReference primaryEntity, String relationshipName, EntityReferenceCollection relatedEntities);
+public void Disassociate(EntityReference primaryEntity, String relationshipName, IList<EntityReference> relatedEntities);
 ```
 
 ### Delete
