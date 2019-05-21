@@ -35,3 +35,10 @@ Safely sets attribute value.
 ```C#
 public bool SetAttributeValue(String name, Object value);
 ```
+### ToEntityReference
+> Introduced in version 1.0.37
+
+As it turns out, OOB ToEntityReference method is not copying KeyAttributes collection. New parameter has to be added to be valid override of ToEntityReference.
+```C#
+public EntityReference ToEntityReference(bool withKeys);
+```
