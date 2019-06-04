@@ -1,5 +1,5 @@
 ## IOrganizationService Extensions
-Set of extension methods for IOrganizationService base class. Basically these are simple overrides of existing methods which take EntityReference or Entity instead of separate `Id` and `LogicalName` parameters.
+Set of extension methods for IOrganizationService base class. Most of these are simple overrides of existing methods which take EntityReference or Entity instead of separate `Id` and `LogicalName` parameters. But you also can take some advantage of alternative keys support or working with large datasets.
 
 ### Associate & Disassociate
 Associate & Disassociate methods override. Take EntityReference (instead of separate Id + LogicalName) input parameter.
@@ -17,7 +17,7 @@ public void Disassociate(EntityReference primaryEntity, String relationshipName,
 
 ### Delete
 Delete method override. Take EntityReference (instead of separate Id + LogicalName) input parameter.
-Alternative keys are supported since v 1.0.29
+>Alternative keys are supported since v 1.0.29
 ```C#
 public void Delete(EntityReference reference);
 public void Delete(Entity entity);
@@ -30,9 +30,17 @@ public void Delete(string logicalName, KeyAttributeCollection keyAttributeCollec
 public void Delete(string logicalName, string keyName, object keyValue);
 ```
 
+### Execute\<T\>
+> Introduced in version 1.0.38
+
+Generic Execute methods override. Returns response as the specified type. Requires the same amount of typing as any other form of casting. Useless.
+```C#
+public T Execute<T>(OrganizationRequest request) where T : OrganizationResponse;
+```
+
 ### Retrieve
 Retrieve method override. Take EntityReference (instead of separate Id + LogicalName) input parameter.
-Alternative keys are supported since v 1.0.29
+>Alternative keys are supported since v 1.0.29
 ```C#
 public Entity Retrieve(EntityReference reference, ColumnSet columnSet);
 public Entity Retrieve(EntityReference reference, params String[] columns);
@@ -58,4 +66,17 @@ Generic version of by Alternative key. This one use **Execute** under the hood
 ```C#
 public T Retrieve<T>(string logicalName, string keyName, string keyValue, ColumnSet columnSet) where T : Entity;
 public T Retrieve<T>(string logicalName, string keyName, string keyValue, params String[] columns) where T : Entity
+```
+
+### RetrieveMultiple
+> Introduced in version 1.0.38
+
+RetrieveMultiple methods override. Returns all pages using callback or 'yield' iterator. This implementation should be very cost effective as new pages are loaded on demand (lazy loadind). You also can use callback function to access original EntityCollection properties. Callback function is executed on each page load. 
+
+>*Warning* This is experimental feature. Please, give me feedback.
+
+>*Warning* Callback is executed only then you use iterator.
+```C#
+public IEnumerable<Entity> RetrieveMultiple(QueryBase query, Action<EntityCollection> callback = null);
+public IEnumerable<Entity> RetrieveMultiple(FetchExpression query, Action<EntityCollection> callback = null);
 ```
