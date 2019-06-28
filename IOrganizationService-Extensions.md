@@ -80,3 +80,9 @@ RetrieveMultiple methods override. Returns all pages using callback or 'yield' i
 public IEnumerable<Entity> RetrieveMultiple(QueryBase query, Action<EntityCollection> callback = null);
 public IEnumerable<Entity> RetrieveMultiple(FetchExpression query, Action<EntityCollection> callback = null);
 ```
+### Upsert
+> Introduced in version 1.0.42
+A shortcut for Upsert message
+```C#
+public EntityReference Upsert(Entity entity);
+```
