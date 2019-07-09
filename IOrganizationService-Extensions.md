@@ -3,6 +3,7 @@ Set of extension methods for IOrganizationService base class. Most of these are 
 
 ### Associate & Disassociate
 Associate & Disassociate methods override. Take EntityReference (instead of separate Id + LogicalName) input parameter.
+>Alternative keys are supported since v 1.0.43
 ```C#
 public void Associate(EntityReference primaryEntity, Relationship relationship, EntityReferenceCollection relatedEntities);
 public void Associate(EntityReference primaryEntity, Relationship relationship, IList<EntityReference> relatedEntities);
