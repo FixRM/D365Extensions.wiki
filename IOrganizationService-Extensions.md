@@ -83,7 +83,16 @@ public IEnumerable<Entity> RetrieveMultiple(FetchExpression query, Action<Entity
 ```
 ### Upsert
 > Introduced in version 1.0.42
+
 A shortcut for Upsert message
 ```C#
 public EntityReference Upsert(Entity entity);
+```
+
+### Update
+> Introduced in version 1.2
+
+Update method override. Take [ConcurrencyBehavior](https://docs.microsoft.com/en-us/powerapps/developer/common-data-service/optimistic-concurrency) enum as second parameter.
+```C#
+public void Update(Entity entity, ConcurrencyBehavior concurrencyBehavior);
 ```
