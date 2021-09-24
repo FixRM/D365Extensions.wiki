@@ -12,7 +12,7 @@ public void NextPage(string pagingCookie);
 ## Closing a gap between late and early bound types
 > Introduced in version 1.2.0
 
-A set of extension methods and generic classes to support some expression-style techniques while using QueryExpression/QueryByAttribute classes.
+A set of extension methods and classes to support some expression-style techniques while using QueryExpression/QueryByAttribute classes.
 ```C#
 QueryExpression query = new QueryExpression()
 {
