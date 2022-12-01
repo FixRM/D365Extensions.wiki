@@ -74,9 +74,7 @@ public T Retrieve<T>(string logicalName, string keyName, string keyValue, params
 
 RetrieveMultiple methods override. Returns all pages using callback or 'yield' iterator. This implementation should be very cost effective as new pages are loaded on demand (lazy loadind). You also can use callback function to access original EntityCollection properties. Callback function is executed on each page load. 
 
->*Warning* This is experimental feature. Please, give me feedback.
-
->*Warning* Callback is executed only then you use iterator.
+>*Warning*: Callback is executed only then you use iterator.
 ```C#
 public IEnumerable<Entity> RetrieveMultiple(QueryBase query, Action<EntityCollection> callback = null);
 public IEnumerable<Entity> RetrieveMultiple(FetchExpression query, Action<EntityCollection> callback = null);
@@ -95,4 +93,15 @@ public EntityReference Upsert(Entity entity);
 Update method override. Take [ConcurrencyBehavior](https://docs.microsoft.com/en-us/powerapps/developer/common-data-service/optimistic-concurrency) enum as second parameter.
 ```C#
 public void Update(Entity entity, ConcurrencyBehavior concurrencyBehavior);
+```
+
+### Execute (Multiple)
+> Introduced in version 1.5
+
+Execute batch of requests using ExecuteMultipleRequest while taking care of butch size
+
+>*Warning*: NEVER use this extension as well as ExecuteMultipleRequest itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
+
+```C#
+public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null, Action<ExecuteMultipleResponse> callback = null);
 ```
