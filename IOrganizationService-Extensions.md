@@ -103,5 +103,5 @@ Execute batch of requests using ExecuteMultipleRequest while taking care of butc
 >*Warning*: NEVER use this extension as well as ExecuteMultipleRequest itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
 
 ```C#
-public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null, Action<ExecuteMultipleResponse> callback = null);
+public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null);
 ```
