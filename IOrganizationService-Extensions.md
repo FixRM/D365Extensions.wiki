@@ -39,6 +39,21 @@ Generic Execute methods override. Returns response as the specified type. Requir
 public T Execute<T>(OrganizationRequest request) where T : OrganizationResponse;
 ```
 
+### Execute (Multiple)
+> Introduced in version 1.5
+
+Execute batch of requests using ExecuteMultipleRequest while taking care of butch size
+
+>*Warning*: NEVER use this extension as well as ExecuteMultipleRequest itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
+
+```C#
+public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null);
+```
+
+>This is experimental feature:
+
+You can use `ExecuteMultipleResponse.GetRequests()` or `ExecuteMultipleResponse.GetRequest(ExecuteMultipleResponseItem item)` to access actual OrganizationRequest objects used to perform the operation.
+
 ### Retrieve
 Retrieve method override. Take EntityReference (instead of separate Id + LogicalName) input parameter.
 >Alternative keys are supported since v 1.0.29
@@ -94,18 +109,3 @@ Update method override. Take [ConcurrencyBehavior](https://docs.microsoft.com/en
 ```C#
 public void Update(Entity entity, ConcurrencyBehavior concurrencyBehavior);
 ```
-
-### Execute (Multiple)
-> Introduced in version 1.5
-
-Execute batch of requests using ExecuteMultipleRequest while taking care of butch size
-
->*Warning*: NEVER use this extension as well as ExecuteMultipleRequest itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
-
-```C#
-public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null);
-```
-
->This is experimental feature:
-
-You can use `ExecuteMultipleResponse.GetRequests()` or `ExecuteMultipleResponse.GetRequest(ExecuteMultipleResponseItem item)` to access actual OrganizationRequest objects used to perform the operation.
