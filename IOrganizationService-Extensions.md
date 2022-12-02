@@ -46,6 +46,8 @@ Execute batch of requests using `ExecuteMultipleRequest` while taking care of bu
 
 >*Warning*: NEVER use this extension as well as `ExecuteMultipleRequest` itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
 
+In [other cases](https://nishantrana.me/2016/11/18/parallel-for-vs-executemultiple-in-dynamics-365/) it should significantly improve performance compared to the ordinary `for` or `Parallel.For` loops
+
 ```C#
 public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null);
 ```
