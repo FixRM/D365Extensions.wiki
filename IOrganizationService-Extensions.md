@@ -105,3 +105,7 @@ Execute batch of requests using ExecuteMultipleRequest while taking care of butc
 ```C#
 public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null);
 ```
+
+>This is experimental feature:
+
+You can use `ExecuteMultipleResponse.GetRequests()` or `ExecuteMultipleResponse.GetRequest(ExecuteMultipleResponseItem item)` to access actual OrganizationRequest objects used to perform the operation.
