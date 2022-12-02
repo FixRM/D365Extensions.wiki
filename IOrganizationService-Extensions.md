@@ -42,9 +42,9 @@ public T Execute<T>(OrganizationRequest request) where T : OrganizationResponse;
 ### Execute (Multiple)
 > Introduced in version 1.5
 
-Execute batch of requests using ExecuteMultipleRequest while taking care of butch size
+Execute batch of requests using `ExecuteMultipleRequest` while taking care of butch size
 
->*Warning*: NEVER use this extension as well as ExecuteMultipleRequest itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
+>*Warning*: NEVER use this extension as well as `ExecuteMultipleRequest` itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
 
 ```C#
 public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 1000, ExecuteMultipleSettings settings = null);
@@ -52,7 +52,7 @@ public IEnumerable<ExecuteMultipleResponse> Execute(IEnumerable<OrganizationRequ
 
 >This is experimental feature:
 
-You can use `ExecuteMultipleResponse.GetRequests()` or `ExecuteMultipleResponse.GetRequest(ExecuteMultipleResponseItem item)` to access actual OrganizationRequest objects used to perform the operation.
+You can use `ExecuteMultipleResponse.GetRequests()` or `ExecuteMultipleResponse.GetRequest(ExecuteMultipleResponseItem item)` to access actual `OrganizationRequest` objects used to perform the operation. It may be useful to understand status of each particular request
 
 ### Retrieve
 Retrieve method override. Take EntityReference (instead of separate Id + LogicalName) input parameter.
