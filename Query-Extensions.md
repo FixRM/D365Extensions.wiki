@@ -1,6 +1,14 @@
 # Query Extensions
 Extensions for Microsoft.Xrm.Sdk.Query types.
 
+## GetPageNumber
+> Introduced in version 2.0.0
+
+Universal method to get Query page number (FetchXML is supported).
+```C#
+public int GetPageNumber();
+```
+
 ## NextPage
 > Introduced in version 1.0.38
 
