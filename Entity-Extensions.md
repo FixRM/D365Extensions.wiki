@@ -42,3 +42,14 @@ As it turns out, OOB ToEntityReference method is not copying KeyAttributes colle
 ```C#
 public EntityReference ToEntityReference(bool withKeys);
 ```
+
+### RemoveUnchanged
+> Introduced in version 2.2.0
+
+Remove attributes form target Entity if they have the same value in source Entity
+
+> Note that EntityCollection attributes are compared only by Entity Id's
+
+```C#
+public void RemoveUnchanged(this Entity target, Entity source)
+```
