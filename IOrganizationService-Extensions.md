@@ -96,6 +96,14 @@ RetrieveMultiple methods override. Returns all pages using callback or 'yield' i
 public IEnumerable<Entity> RetrieveMultiple(QueryBase query, Action<EntityCollection> callback = null);
 public IEnumerable<Entity> RetrieveMultiple(FetchExpression query, Action<EntityCollection> callback = null);
 ```
+
+> Introduced in version 1.0.38
+
+```C#
+public IEnumerable<Entity> RetrieveMultiple(string fetchXml, Action<EntityCollection> callback = null);
+public EntityCollection RetrieveMultiple(string fetchXml);
+```
+
 ### Upsert
 > Introduced in version 1.0.42
 
