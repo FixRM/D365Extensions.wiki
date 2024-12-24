@@ -124,3 +124,18 @@ In [other cases](https://nishantrana.me/2016/11/18/parallel-for-vs-executemultip
 ```C#
 public IEnumerable<ExecuteMultipleOperationResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 100, ExecuteMultipleSettings settings = null, Action<OrganizationRequestCollection, ExecuteMultipleResponse> callback = null)
 ```
+
+### Execute (Query)
+> Introduced in 2.2.0
+
+Runs query and executes action for each retrieved Entity using ExecuteMultipleRequest
+
+>*Warning*: NEVER use this extension as well as `ExecuteMultipleRequest` itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
+
+In [other cases](https://nishantrana.me/2016/11/18/parallel-for-vs-executemultiple-in-dynamics-365/) it should significantly improve performance compared to the ordinary `for` or `Parallel.For` loops
+
+>*Warning*: this method will run immediately after the call and may take a lot of time to complete depending on the amount of data and particular `OrganizationRequest` performance. You can use CancellationToken to cancel operation at any time.
+
+```C#
+public void Execute(QueryBase query, Func<Entity, OrganizationRequest> toRequest, ExecuteMultipleSettings settings = null, int batchSize = 100, Action<ExecuteMultipleOperationResponse> onResponse = null, Action<ExecuteMultipleProgress> onProgress = null, CancellationToken cancellationToken = default)
+```
