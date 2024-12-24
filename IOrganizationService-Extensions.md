@@ -40,7 +40,7 @@ public T Execute<T>(OrganizationRequest request) where T : OrganizationResponse;
 ```
 
 ### Execute (Multiple)
-> Introduced in version 1.5
+> Introduced in version 1.5.0 deprecated in version 2.2.0
 
 Execute batch of requests using `ExecuteMultipleRequest` while taking care of butch size
 
@@ -110,4 +110,17 @@ public EntityReference Upsert(Entity entity);
 Update method override. Take [ConcurrencyBehavior](https://docs.microsoft.com/en-us/powerapps/developer/common-data-service/optimistic-concurrency) enum as second parameter.
 ```C#
 public void Update(Entity entity, ConcurrencyBehavior concurrencyBehavior);
+```
+
+### Execute (Multiple)
+> Introduced in 2.2.0
+
+Execute batch of requests using `ExecuteMultipleRequest` while taking care of butch size
+
+>*Warning*: NEVER use this extension as well as `ExecuteMultipleRequest` itself in Plugin code. It can lead to [deadlocks and performance issues](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/avoid-batch-requests-plugin)
+
+In [other cases](https://nishantrana.me/2016/11/18/parallel-for-vs-executemultiple-in-dynamics-365/) it should significantly improve performance compared to the ordinary `for` or `Parallel.For` loops
+
+```C#
+public IEnumerable<ExecuteMultipleOperationResponse> Execute(IEnumerable<OrganizationRequest> requests, int batchSize = 100, ExecuteMultipleSettings settings = null, Action<OrganizationRequestCollection, ExecuteMultipleResponse> callback = null)
 ```
