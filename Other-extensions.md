@@ -46,7 +46,7 @@ public bool IsFaulted();
 Creates FaultException<OrganizationServiceFault> from this ExecuteMultipleResponseItem`s fault
 
 ```C#
-public FaultException<OrganizationServiceFault> GetFaultException()
+public FaultException<OrganizationServiceFault> GetFaultException();
 ```
 
 ### ThrowIfFaulted
@@ -55,5 +55,25 @@ public FaultException<OrganizationServiceFault> GetFaultException()
 Throws a FaultException<OrganizationServiceFault> if this ExecuteMultipleResponseItem if contains a fault
 
 ```C#
-public void ThrowIfFaulted()
+public void ThrowIfFaulted();
+```
+
+## EntityImageCollection Extensions
+
+### GetImage
+> Introduced in version 2.2.0
+
+Safely gets value from EntityImageCollection
+
+```C#
+public Entity GetImage(string name);
+```
+
+### GetImage\<T\>
+> Introduced in version 2.2.0
+
+Safely gets value from EntityImageCollection
+
+```C#
+public T GetImage<T>(string name) where T : Entity;
 ```
