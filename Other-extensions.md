@@ -5,7 +5,55 @@
 Converts OrganizatioService fault`s ErrorCode to ErrorCodes enumeration value
 
 ```C#
-public ErrorCodes? GetErrorCode()
+public ErrorCodes? GetErrorCode();
 ```
 
 ErrorCodes is generated from [original documentation](https://raw.githubusercontent.com/MicrosoftDocs/powerapps-docs/main/powerapps-docs/developer/data-platform/includes/data-service-error-codes.md) from Microsoft. You can also check PowerShell script if you want to generate your own code.
+
+## ExecuteMultipleResponse Extensions
+### GetFaultedResponses
+> Introduced in version 2.2.0
+
+Returns collection of faulted ExecuteMultipleResponseItems
+
+```C#
+public ExecuteMultipleResponseItemCollection GetFaultedResponses();
+```
+
+### ThrowIfFaulted
+> Introduced in version 2.2.0
+
+Throws AggregateException that contains faults from related ExecuteMultipleResponseItems
+
+```C#
+public void ThrowIfFaulted();
+```
+
+## ExecuteMultipleResponseItem Extensions
+
+### IsFaulted
+> Introduced in version 2.2.0
+
+Checks if this ExecuteMultipleResponseItem if contains a fault
+
+```C#
+public bool IsFaulted();
+```
+
+### GetFaultException
+> Introduced in version 2.2.0
+
+Creates FaultException<OrganizationServiceFault> from this ExecuteMultipleResponseItem`s fault
+
+```C#
+public FaultException<OrganizationServiceFault> GetFaultException()
+```
+
+### ThrowIfFaulted
+> Introduced in version 2.2.0
+
+Throws a FaultException<OrganizationServiceFault> if this ExecuteMultipleResponseItem if contains a fault
+
+```C#
+public void ThrowIfFaulted()
+```
