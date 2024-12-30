@@ -77,3 +77,25 @@ Safely gets value from EntityImageCollection
 ```C#
 public T GetImage<T>(string name) where T : Entity;
 ```
+
+## EntityCollection Extensions
+> Introduced in version 2.3.0
+> Methods below supports only ActivityParty collections
+
+### ContainsAddress
+Checks if ActivityParty list contains email address
+```C#
+public bool ContainsAddress(string addressUsed)
+```
+
+### GetPartiesInDomain
+Returns members of ActivityParty list whose email address refers to required domain
+```C#
+public EntityCollection GetPartiesInDomain(string addressUsedDomain)
+```
+
+### GetPartiesNotInDomain
+Returns members of ActivityParty list whose email address refers DON'T to required domain
+```C#
+public EntityCollection GetPartiesNotInDomain(string addressUsedDomain)
+```
