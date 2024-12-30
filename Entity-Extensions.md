@@ -7,6 +7,13 @@ Simplifies getting values from Entity.FormattedValues collection.
 public String GetFormatedValue(String attributeLogicalName);
 ```
 
+### GetFormatedValue with alias
+> Introduced in version 1.0.37
+Simplifies getting values from Entity.FormattedValues collection.
+```C#
+public String GetFormatedValue(string attributeLogicalName, string alias);
+```
+
 ### GetAliasedValue
 Simplifies getting values from linked entities attributes wraped in AliasedValue class. This kind of attributes can be queried by FetchExpression or QueryExpression using Linked Entities.
 ```C#
