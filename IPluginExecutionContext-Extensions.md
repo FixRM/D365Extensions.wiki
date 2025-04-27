@@ -97,7 +97,15 @@ public T GetSharedVariable<T>(String name);
 ```
 
 ### GetRelatedEntitiesByTarget
+
+> Obsolete since version 2.4.0. Use `GetRelatedEntitiesAsTuples` instead
+
 Simplifies handling of Associate and Disassociate messages. This messages can't be filtered by entity type, furthermore two options possible: when "A" entity is associated with array of "B", or "B" is associated with array of "A". This method generates universal dictionary of arguments which is suitable in all cases.
 ```C#
 public Dictionary<EntityReference, EntityReferenceCollection> GetRelatedEntitiesByTarget(String keyEntity, String valueEntity);
 ```
+
+### GetRelatedEntitiesAsTuples
+Simplifies handling of Associate and Disassociate messages. This messages can't be filtered by entity type, furthermore two options possible: when "A" entity is associated with array of "B", or "B" is associated with array of "A". This method generates universal dictionary of arguments which is suitable in all cases.
+```C#
+public static IEnumerable<Tuple<EntityReference, EntityReference>> GetRelatedEntitiesAsTuples(string targetEntityLogicalName, string string relatedEntityLogicalName)```
