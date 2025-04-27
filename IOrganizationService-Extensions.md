@@ -147,3 +147,14 @@ In [other cases](https://nishantrana.me/2016/11/18/parallel-for-vs-executemultip
 ```C#
 public void Execute(QueryBase query, Func<Entity, OrganizationRequest> toRequest, ExecuteMultipleSettings settings = null, int batchSize = 100, Action<ExecuteMultipleOperationResponse> onResponse = null, Action<ExecuteMultipleProgress> onProgress = null, CancellationToken cancellationToken = default)
 ```
+
+### UpdateChanged
+> Introduced in 2.4.0
+
+Updates only changed attributes of the record
+
+>*Warning*: This method will execute Retrieve operation before performing Update. Consider using `Entity.RemoveUnchanged` if you already have as-is and to-be entity instances
+
+```C#
+public void UpdateChanged(Entity entity);
+```
