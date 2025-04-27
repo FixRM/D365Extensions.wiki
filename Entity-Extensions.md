@@ -60,3 +60,34 @@ Remove attributes form target Entity if they have the same value in source Entit
 ```C#
 public void RemoveUnchanged(this Entity target, Entity source)
 ```
+
+### ApplyChanges
+> Introduced in version 2.4.0
+
+Update target entity attributes with values from source entity and REMOVE values that didn't change
+
+> Note that EntityCollection attributes are compared only by Entity Id's
+
+```C#
+public void ApplyChanges(Entity source, bool removeUnchanged = true)
+```
+
+### Clone\<T\>
+> Introduced in version 2.4.0
+
+Creates a copy of given Entity
+
+> Note that RowVersion, EntityState, ExtensionData and RelatedEntities are not copied
+
+```C#
+public T Clone<T>(this T entity) where T : Entity, new()
+```
+
+### ToColumnSet
+> Introduced in version 2.4.0
+
+Create ColumnSet based on entity attributes keys
+
+```C#
+public ColumnSet ToColumnSet();
+```
