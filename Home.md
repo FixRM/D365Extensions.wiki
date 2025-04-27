@@ -5,4 +5,4 @@
 ## [CodeActivityContext Extensions](CodeActivityContext-Extensions)
 ## [IServiceProvider Extensions](IServiceProvider-Extensions)
 ## [EntityReference Extensions](EntityReference-Extensions)
-## [Query-Extensions](Query-Extensions)
+## [Query Extensions](Query-Extensions)
