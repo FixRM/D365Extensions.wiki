@@ -20,6 +20,8 @@ public void NextPage(string pagingCookie);
 ## Closing a gap between late and early bound types
 > Introduced in version 1.2.0
 
+> EntityReference<T>, KeyAttributeCollection<T> and OptionSetValue<T> are added in version 2.4.0
+
 > Reflection is used to get entity or attribute logical name since version 1.3.0.<br>
 > Logical names are cached to provide better performance  
 
