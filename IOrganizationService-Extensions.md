@@ -176,3 +176,20 @@ Retrieves single query result as strongly typed entity object or throws InvalidO
 ```C#
 public T RetrieveSingle<T>(QueryBase query) where T : Entity
 ```
+
+### RetrieveSingleOrDefault
+> Introduced in 2.7.0
+
+Retrieves single query result as Entity or null if query did not return results
+
+```C#
+public Entity RetrieveSingleOrDefault(QueryBase query)
+```
+
+### RetrieveSingleOrDefault\<T\>
+> Introduced in 2.7.0
+
+Retrieves single query result as strongly typed entity object or null if query did not return results
+```C#
+public T RetrieveSingleOrDefault<T>(QueryBase query) where T : Entity
+```
