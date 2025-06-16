@@ -17,6 +17,15 @@ Universal method to set Query paging parameters to next page.
 public void NextPage(string pagingCookie);
 ```
 
+## SetTopCount
+> Introduced in version 2.7.0
+
+Universal method to set Query top count value
+```C#
+public void SetTopCount(int count)
+
+```
+
 ## Closing a gap between late and early bound types
 > Introduced in version 1.2.0
 
