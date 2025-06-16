@@ -158,3 +158,21 @@ Updates only changed attributes of the record
 ```C#
 public void UpdateChanged(Entity entity);
 ```
+
+### RetrieveSingle
+> Introduced in 2.7.0
+
+Retrieves single query result as Entity or throws InvalidOperationException if query returns nothing or more than one record
+
+```C#
+public Entity RetrieveSingle(QueryBase query)
+```
+
+### RetrieveSingle\<T\>
+> Introduced in 2.7.0
+
+Retrieves single query result as strongly typed entity object or throws InvalidOperationException if query returns nothing or more than one record
+
+```C#
+public T RetrieveSingle<T>(QueryBase query) where T : Entity
+```
