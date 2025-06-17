@@ -26,7 +26,7 @@ public void SetTopCount(int count)
 
 ```
 
-## Closing a gap between late and early bound types
+# Closing a gap between late and early bound types
 > Introduced in version 1.2.0
 
 > EntityReference<T>, KeyAttributeCollection<T> and OptionSetValue<T> are added in version 2.4.0
