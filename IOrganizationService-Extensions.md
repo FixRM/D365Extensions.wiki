@@ -82,8 +82,8 @@ public Entity Retrieve(string logicalName, string keyName, object keyValue, para
 ### Retrieve\<T\> by Alternative key
 Generic version of by Alternative key. This one use **Execute** under the hood
 ```C#
-public T Retrieve<T>(string logicalName, string keyName, string keyValue, ColumnSet columnSet) where T : Entity;
-public T Retrieve<T>(string logicalName, string keyName, string keyValue, params String[] columns) where T : Entity
+public T Retrieve<T>(string keyName, string keyValue, ColumnSet columnSet) where T : Entity;
+public T Retrieve<T>(string keyName, string keyValue, params String[] columns) where T : Entity
 ```
 
 ### RetrieveMultiple
