@@ -135,6 +135,16 @@ public IEnumerable<Entity> RetrieveMultiple(string fetchXml, Action<EntityCollec
 public EntityCollection RetrieveMultiple(string fetchXml);
 ```
 
+### RetrieveMultiple\<T\>
+> Introduced in version 2.8.0
+
+>*Warning*: Proxy types should be enabled for IOrganizationService client for this method to work efficiently. Otherwise additional allocations will occur for each retrieved entity. In case of using in plugin, make sure that plugin assembly has assembly level attribute `[assembly: Microsoft.Xrm.Sdk.Client.ProxyTypesAssemblyAttribute()]` set. It may be lost if you are using **assembly merging**. Please look at project main page for instructions.
+
+```C#
+public IEnumerable<T> RetrieveMultiple<T>(QueryBase query, Action<EntityCollection> callback = null) where T : Entity;
+public IEnumerable<T> RetrieveMultiple<T>(FetchExpression query, Action<EntityCollection> callback = null) where T: Entity;
+```
+
 ### Upsert
 > Introduced in version 1.0.42
 
