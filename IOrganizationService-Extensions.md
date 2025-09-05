@@ -70,6 +70,21 @@ Generic version of Retrieve.
 public T Retrieve<T>(EntityReference reference, ColumnSet columnSet) where T : Entity;
 public T Retrieve<T>(EntityReference reference, params String[] columns) where T : Entity;
 ```
+> Introduced in version 2.8.0
+```C#
+public T Retrieve<T>(Expression<Func<T, object>> keyName, object keyValue, params Expression<Func<T, object>>[] columns) where T : Entity;
+public T Retrieve<T>(Guid id, params Expression<Func<T, object>>[] columns) where T : Entity;
+public T Retrieve<T>(EntityReference reference, params Expression<Func<T, object>>[] columns) where T : Entity;
+```
+
+usage:
+```C#
+//We assume that AccountNumber attribute is added to Alternative key configuration
+var account = service.Retrieve<Account>(a=> a.AccountNumber, keyValue: 42, a=> new { a.PrimaryContactId, a.Name });
+
+//this one is using retrieve by id + entity name under the hood
+var account = service.Retrieve<Account>(id/reference, a=> a.PrimaryContactId, a.Name);
+```
 
 ### Retrieve by Alternative key
 Retrieve method override. Take EntityReference instead of Id. This one use **Execute** under the hood
