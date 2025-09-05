@@ -31,6 +31,22 @@ public void Delete(string logicalName, KeyAttributeCollection keyAttributeCollec
 public void Delete(string logicalName, string keyName, object keyValue);
 ```
 
+> Introduced in version 2.8.0
+```C#
+public void Delete<T>(Guid id) where T : Entity;
+public void Delete<T>(string keyName, object keyValue) where T : Entity;
+public void Delete<T>(Expression<Func<T, object>> keyName, object keyValue) where T : Entity;
+```
+
+usage:
+```C#
+//We assume that AccountNumber attribute is added to Alternative key configuration
+service.Delete<Account>(a=> a.AccountNumber, keyValue: 42);
+service.Delete<Account>("accountnumber", keyValue: 42);
+
+//this one is using delete by id + entity name under the hood
+service.Delete<Account>(id);
+```
 ### Execute\<T\>
 > Introduced in version 1.0.38
 
