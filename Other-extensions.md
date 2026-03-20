@@ -100,7 +100,7 @@ Returns members of ActivityParty list whose email address refers DON'T to requir
 public EntityCollection GetPartiesNotInDomain(string addressUsedDomain)
 ```
 
-## RelatedEntityCollection
+## RelatedEntityCollection Extensions
 > Introduced in version 2.11.0
 
 ### Get
@@ -116,4 +116,21 @@ public void AddTo(string relationship, Entity entity)
 public void AddTo(Relationship relationship, Entity entity)
 public void AddTo(string relationship, IEnumerable<Entity> entities)
 public void AddTo(Relationship relationship, IEnumerable<Entity> entities)
+```
+
+## RelationshipQueryCollection Extensions
+> Introduced in version 2.11.0
+
+### Add
+Adds relationship-query pair
+```C#
+public void Add(string relationshipName, QueryBase query)
+public void Add(string relationshipName, string entityLogicalName, ColumnSet columnSet)
+```
+
+### Add\<T\>
+Adds relationship-query pair
+```C#
+public void Add<T>(Expression<Func<T, object>> relationshipName, QueryBase query) where T : Entity
+public void Add<T>(Expression<Func<T, object>> relationshipName, ColumnSet columnSet) where T : Entity
 ```
