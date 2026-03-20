@@ -99,3 +99,21 @@ Returns members of ActivityParty list whose email address refers DON'T to requir
 ```C#
 public EntityCollection GetPartiesNotInDomain(string addressUsedDomain)
 ```
+
+## RelatedEntityCollection
+> Introduced in version 2.11.0
+
+### Get
+Get collection of related entities. Don`t use it with EB classes, use code generated relationship properties instead.
+```C#
+public EntityCollection Get(string relationshipSchemaName, EntityRole? primaryEntityRole = null)
+```
+
+### AddTo
+Add entity to related entity collection. If collection is not found, it will be created. Don`t use it with EB classes, use code generated relationship properties instead.
+```C#
+public void AddTo(string relationship, Entity entity)
+public void AddTo(Relationship relationship, Entity entity)
+public void AddTo(string relationship, IEnumerable<Entity> entities)
+public void AddTo(Relationship relationship, IEnumerable<Entity> entities)
+```
