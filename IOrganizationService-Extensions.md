@@ -78,6 +78,8 @@ Retrieve method override. Take EntityReference (instead of separate Id + Logical
 ```C#
 public Entity Retrieve(EntityReference reference, ColumnSet columnSet);
 public Entity Retrieve(EntityReference reference, params String[] columns);
+//introduced in v 2.11.0
+public Entity Retrieve(RetrieveRequest request)
 ```
 
 ### Retrieve\<T\>
@@ -85,6 +87,8 @@ Generic version of Retrieve.
 ```C#
 public T Retrieve<T>(EntityReference reference, ColumnSet columnSet) where T : Entity;
 public T Retrieve<T>(EntityReference reference, params String[] columns) where T : Entity;
+//introduced in v 2.11.0
+public Entity Retrieve(RetrieveRequest request)
 ```
 > Introduced in version 2.8.0
 ```C#
